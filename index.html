@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Fluxo · Processo Ágil do PDS SAFO</title>
+		<meta
+			name="description"
+			content="Fluxo: o processo de software ágil do PDS Corporativo do SAFO. O trabalho da equipe tratado como a operação que o sistema controla: entradas, movimentação, conciliação, baixa, fechamento e auditoria."
+		/>
+		<link rel="icon" type="image/png" href="assets/logo.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header class="topo">
+			<div class="container">
+				<a class="marca" href="#topo">
+					<img src="assets/logo.png" alt="Logo do SAFO" />
+					<span class="nome-processo">Fluxo <span>· processo ágil</span></span>
+				</a>
+				<nav class="menu">
+					<a href="#processo">Processo</a>
+					<a href="#contexto">Contexto</a>
+					<a href="#visao">Visão geral</a>
+					<a href="#ciclo">Ciclo de vida</a>
+					<a href="#diagrama">Diagrama</a>
+					<a href="#atividades">Atividades</a>
+					<a href="#papeis">Papéis</a>
+					<a href="#artefatos">Artefatos</a>
+					<a href="#praticas">Práticas</a>
+					<a href="#equipe">Equipe</a>
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<section class="hero" id="topo">
+				<div class="container">
+					<h1>Fluxo<span class="ponto">.</span></h1>
+					<p class="lead">
+						O SAFO controla mercadorias que <strong>entram, movimentam, são conciliadas e dão baixa</strong>
+						no estoque. O Fluxo trata o trabalho da equipe do mesmo jeito: requisitos entram como
+						<strong>partidas</strong>, a conciliação confere o que foi pedido com o que foi entregue, a
+						baixa coloca o incremento em produção e o fechamento apura o saldo da semana. Um processo
+						ágil escrito no vocabulário do negócio que ele serve.
+					</p>
+					<div class="selos">
+						<span class="selo">Iterativo e incremental</span>
+						<span class="selo contorno">Scrum</span>
+						<span class="selo contorno">XP</span>
+						<span class="selo contorno">Kanban</span>
+						<span class="selo contorno">DevOps</span>
+					</div>
+					<div class="indicadores">
+						<div class="indicador">
+							<span class="chave">Cadência</span>
+							<span class="valor">Semana contábil · qui → qua</span>
+						</div>
+						<div class="indicador">
+							<span class="chave">Estações do fluxo</span>
+							<span class="valor">8 lançamentos (L1–L8)</span>
+						</div>
+						<div class="indicador">
+							<span class="chave">Papéis</span>
+							<span class="valor">7, acumulados pela equipe</span>
+						</div>
+						<div class="indicador">
+							<span class="chave">Cliente</span>
+							<span class="valor">Freedom Arts</span>
+						</div>
+					</div>
+					<p class="assinatura">
+						Definido por <strong>João Heli</strong>, <strong>Mateus Rocha</strong> e
+						<strong>Ryan Almeida</strong> · equipe SAFO · 2026
+					</p>
+				</div>
+			</section>
+
+			<section id="processo">
+				<div class="container">
+					<h2>O que é um processo de software</h2>
+					<p class="texto-apoio">
+						Um processo de software é o conjunto ordenado de atividades, papéis, artefatos e práticas
+						que uma equipe segue para transformar necessidades em software funcionando. Ele é o roteiro
+						compartilhado do time: alinha expectativas, torna o trabalho previsível e repetível, otimiza
+						o uso de recursos e reduz retrabalho, garantindo que o produto final atenda às necessidades
+						dos stakeholders e do mercado.
+					</p>
+					<p class="texto-apoio">
+						Um processo <em>ágil</em> assume que o rumo será corrigido no caminho: ciclos curtos, feedback
+						frequente do cliente e melhoria contínua, em vez de um plano rígido definido de uma só vez.
+						O Fluxo leva isso ao pé da letra no domínio do SAFO: cada semana é um <strong>período
+						contábil</strong> que abre, movimenta partidas, concilia, dá baixa e fecha com um balancete —
+						e nenhum período fecha no vermelho, isto é, com qualidade devendo.
+					</p>
+					<div class="grade">
+						<div class="cartao">
+							<span class="icone">R$</span>
+							<h3>Valor cedo e contínuo</h3>
+							<p>Cada fechamento semanal entrega incremento utilizável pelo cliente, não promessa de entrega futura.</p>
+						</div>
+						<div class="cartao">
+							<span class="icone">↺</span>
+							<h3>Conciliação antes da baixa</h3>
+							<p>Nada vai a produção sem conferir o pedido (critérios de aceitação) com o entregue — como o caixa confere o caixa.</p>
+						</div>
+						<div class="cartao">
+							<span class="icone">✓</span>
+							<h3>Saldo de qualidade visível</h3>
+							<p>O balancete da semana expõe progresso, riscos e impedimentos; desvio aparece no dia, não no fim do semestre.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="contexto">
+				<div class="container">
+					<h2>Contexto do projeto SAFO</h2>
+					<p class="texto-apoio">
+						O SAFO é um sistema de gestão modular que centraliza controle de estoque, fluxo de caixa e
+						obrigações contábeis em um único ambiente. O cliente alvo é a <strong>Freedom Arts</strong>,
+						empresa de comunicação visual liderada por Thiago Wanderley. O produto está em reescrita
+						para um frontend desacoplado, com backend Django REST como caminho para toda funcionalidade
+						nova — exatamente o cenário de evolução contínua que o Fluxo organiza.
+					</p>
+					<div class="grade">
+						<div class="cartao">
+							<span class="icone">▤</span>
+							<h3>Domínio em três pilares</h3>
+							<ul>
+								<li>Estoque: produtos, variações, entradas e alertas de estoque crítico.</li>
+								<li>Vendas: autocomplete, múltiplas formas de pagamento, pré-venda e baixa de estoque na conclusão.</li>
+								<li>Financeiro: listagens com filtros, custos e dashboard de lucro, prejuízo e metas.</li>
+							</ul>
+						</div>
+						<div class="cartao">
+							<span class="icone">⚙</span>
+							<h3>Stack e arquitetura</h3>
+							<ul>
+								<li>Backend: Django + DRF, camada de services, isolamento por empresa, JWT e OpenAPI (drf-spectacular).</li>
+								<li>Frontend: React + Vite + TypeScript, TanStack Router/Query, Tailwind 4 e shadcn/ui.</li>
+								<li>Apps: contas, estoque, vendas, financeiro e main.</li>
+							</ul>
+						</div>
+						<div class="cartao">
+							<span class="icone">⇄</span>
+							<h3>Ferramentas do time</h3>
+							<ul>
+								<li>GitHub: issues, branches por tarefa e pull requests revisados.</li>
+								<li>Linear: quadro de tarefas e acompanhamento do fluxo.</li>
+								<li>Discord e WhatsApp: comunicação oficial e daily assíncrona.</li>
+								<li>Reuniões de quarta: presencial 10:30–12:00 (DIATINF) e remota 20:00 (Discord).</li>
+							</ul>
+						</div>
+						<div class="cartao">
+							<span class="icone">✎</span>
+							<h3>O que já existe</h3>
+							<ul>
+								<li>Documento de visão, casos de uso, modelo de domínio, modelo de dados e protótipos.</li>
+								<li>Histórias de usuário com critérios de aceitação em <code>docs/</code>.</li>
+								<li>Documento de riscos (R01–R07), glossário e guia do desenvolvedor.</li>
+								<li>Workflow de análise de requisitos no GitHub Actions sobre as histórias.</li>
+							</ul>
+						</div>
+					</div>
+					<p class="nota">
+						<strong>Por que um processo agora:</strong> o PDS anterior produziu a documentação de
+						concepção; o PDS Corporativo exige entregar software em produção com gerência, testes e
+						implantação consistentes. O Fluxo aproveita o que já existe e formaliza o caminho da
+						necessidade à baixa em produção.
+					</p>
+				</div>
+			</section>
+
+			<section id="visao">
+				<div class="container">
+					<h2>Visão geral do Fluxo</h2>
+					<p class="texto-apoio">
+						O Fluxo é um processo híbrido e <strong>orientado a fluxo</strong>: o trabalho atravessa
+						estações contínuas (entrada → movimentação → conciliação → baixa) com limite de trabalho em
+						progresso, enquanto uma <strong>semana contábil</strong> de quinta a quarta dá cadência às
+						cerimônias. A estrutura de papéis e cerimônias vem do Scrum, a excelência técnica do XP, a
+						visualização do Kanban no Linear e a entrega automatizada do DevOps. O vocabulário é o do
+						próprio SAFO: partidas, conciliação, baixa, fechamento, balancete e auditoria.
+					</p>
+					<div class="grade">
+						<div class="cartao">
+							<span class="icone">◎</span>
+							<h3>Propósito</h3>
+							<p>Alinhar expectativas da equipe e do cliente, reduzir retrabalho e transformar requisitos em software funcionando, período após período.</p>
+						</div>
+						<div class="cartao">
+							<span class="icone">≡</span>
+							<h3>Princípios</h3>
+							<p>Valor cedo, conciliação antes da baixa, saldo visível, feedback do cliente no fechamento e melhoria contínua entre períodos.</p>
+						</div>
+						<div class="cartao">
+							<span class="icone">◷</span>
+							<h3>Ritmo</h3>
+							<p>Semana contábil qui→qua: abertura na quarta 20:00 (Discord); conferência com o cliente na quarta 10:30 (presencial); balanço e retrospectiva na quarta 20:00, antes da próxima abertura.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="ciclo">
+				<div class="container">
+					<h2>Abertura do livro, semanas contábeis e encerramento</h2>
+					<p class="texto-apoio">
+						O ciclo de vida é <strong>iterativo e incremental</strong>. O livro do projeto abre uma vez
+						(L1); depois, cada semana contábil movimenta partidas da entrada à baixa e fecha com
+						conferência e balancete (L2–L6); a auditoria (L7) acompanha tudo em paralelo. Quando a meta
+						da release é atingida, o livro encerra (L8) com o produto em produção.
+					</p>
+					<div class="passos">
+						<div class="passo">
+							<h3>Abertura do livro · L1</h3>
+							<p>Concepção uma única vez: visão, backlog inicial de partidas e riscos. No SAFO, revisa a documentação do PDS anterior para o escopo do redesign.</p>
+						</div>
+						<div class="passo">
+							<h3>Semana contábil · L2–L6</h3>
+							<p>Entrada de partidas na abertura (qua 20:00); movimentação e conciliação de quinta a terça; baixa após aprovação; fechamento na quarta com conferência e balancete.</p>
+						</div>
+						<div class="passo">
+							<h3>Encerramento do livro · L8</h3>
+							<p>Ao atingir a meta da release: consolidar entregas, documentação e notas de versão, e encerrar com o produto em produção.</p>
+						</div>
+					</div>
+					<div class="semana">
+						<div class="dia">
+							<span class="nome-dia">Qui</span>
+							<span class="evento">L3 · Movimentação</span>
+							<span class="evento">L4 · Conciliação</span>
+							<span class="evento continuo">L7 · Daily assíncrona</span>
+						</div>
+						<div class="dia">
+							<span class="nome-dia">Sex</span>
+							<span class="evento">L3 · Movimentação</span>
+							<span class="evento">L4 · Conciliação</span>
+							<span class="evento continuo">L7 · Daily assíncrona</span>
+						</div>
+						<div class="dia">
+							<span class="nome-dia">Sáb</span>
+							<span class="evento continuo">Fluxo assíncrono no Discord</span>
+						</div>
+						<div class="dia">
+							<span class="nome-dia">Dom</span>
+							<span class="evento continuo">Fluxo assíncrono no Discord</span>
+						</div>
+						<div class="dia">
+							<span class="nome-dia">Seg</span>
+							<span class="evento">L3 · Movimentação</span>
+							<span class="evento">L4 · Conciliação</span>
+							<span class="evento continuo">L7 · Daily assíncrona</span>
+						</div>
+						<div class="dia">
+							<span class="nome-dia">Ter</span>
+							<span class="evento">L3 · Ajustes finais</span>
+							<span class="evento">L4 · Parecer de conciliação</span>
+							<span class="evento continuo">L7 · Daily assíncrona</span>
+						</div>
+						<div class="dia fechamento">
+							<span class="nome-dia">Qua · fechamento</span>
+							<span class="hora">10:30 · presencial</span>
+							<span class="evento">L6 · Conferência com o cliente</span>
+							<span class="evento">L5 · Baixa aprovada</span>
+							<span class="hora">20:00 · Discord</span>
+							<span class="evento">L6 · Balanço e retrospectiva</span>
+							<span class="evento">L2 · Abertura da próxima semana</span>
+						</div>
+					</div>
+					<p class="nota">
+						<strong>Auditoria contínua (L7):</strong> acompanha as três fases em paralelo — daily
+						assíncrona, quadro Kanban, balancete, riscos e impedimentos — sem esperar o fechamento da
+						semana para agir. Nenhuma reunião nova foi criada: o Fluxo usa os encontros de quarta que a
+						equipe já tem.
+					</p>
+				</div>
+			</section>
+
+			<section id="diagrama">
+				<div class="container">
+					<h2>Diagrama de atividades</h2>
+					<p class="texto-apoio">
+						O fluxo corre da esquerda para a direita, como a operação do SAFO: a abertura do livro
+						alimenta a entrada de partidas; cada partida atravessa movimentação, conciliação e baixa;
+						o fechamento da semana decide se abre nova semana ou encerra o livro. A auditoria é a
+						faixa contínua que acompanha todas as estações.
+					</p>
+					<div class="diagrama">
+						<svg viewBox="0 0 1240 560" role="img" aria-label="Diagrama de atividades do processo Fluxo">
+							<title>Diagrama de atividades do processo Fluxo</title>
+							<defs>
+								<marker id="seta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+									<path d="M0,0 L8,4 L0,8 Z" fill="#3d7a3b" />
+								</marker>
+							</defs>
+							<g font-family="Inter, sans-serif">
+								<rect x="220" y="60" width="780" height="270" rx="10" fill="#fffdfa" stroke="#d1d5db" />
+								<text x="232" y="80" font-size="13" font-weight="700" fill="#335835">Semana contábil · qui → qua</text>
+							</g>
+							<g fill="none" stroke="#3d7a3b" stroke-width="1.6">
+								<path d="M180,180 H240" marker-end="url(#seta)" />
+								<path d="M400,180 H430" marker-end="url(#seta)" />
+								<path d="M590,180 H620" marker-end="url(#seta)" />
+								<path d="M780,180 H810" marker-end="url(#seta)" />
+								<path d="M700,210 V260 H510 V210" marker-end="url(#seta)" />
+								<path d="M890,210 V380" marker-end="url(#seta)" />
+								<path d="M810,410 H680" marker-end="url(#seta)" />
+								<path d="M600,370 V300 H320 V210" marker-end="url(#seta)" />
+								<path d="M520,410 H340" marker-end="url(#seta)" />
+								<path d="M320,480 V330" stroke-dasharray="5 4" marker-end="url(#seta)" />
+								<path d="M510,480 V330" stroke-dasharray="5 4" marker-end="url(#seta)" />
+								<path d="M700,480 V330" stroke-dasharray="5 4" marker-end="url(#seta)" />
+								<path d="M890,480 V440" stroke-dasharray="5 4" marker-end="url(#seta)" />
+							</g>
+							<g font-family="Inter, sans-serif">
+								<rect x="20" y="150" width="160" height="60" rx="8" fill="#e2ecd9" stroke="#5b9a58" stroke-width="1.5" />
+								<text x="100" y="173" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">L1 · Abertura</text>
+								<text x="100" y="191" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">do livro</text>
+								<g fill="#f1f5ee" stroke="#5b9a58" stroke-width="1.5">
+									<rect x="240" y="150" width="160" height="60" rx="8" />
+									<rect x="430" y="150" width="160" height="60" rx="8" />
+									<rect x="620" y="150" width="160" height="60" rx="8" />
+									<rect x="810" y="150" width="160" height="60" rx="8" />
+								</g>
+								<g font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">
+									<text x="320" y="173">L2 · Entrada</text>
+									<text x="320" y="191">de partidas</text>
+									<text x="510" y="184">L3 · Movimentação</text>
+									<text x="700" y="184">L4 · Conciliação</text>
+									<text x="890" y="184">L5 · Baixa</text>
+								</g>
+								<rect x="810" y="380" width="160" height="60" rx="8" fill="#f1f5ee" stroke="#5b9a58" stroke-width="1.5" />
+								<text x="890" y="403" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">L6 · Fechamento</text>
+								<text x="890" y="421" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">da semana</text>
+								<polygon points="600,370 680,410 600,450 520,410" fill="#e2ecd9" stroke="#5b9a58" stroke-width="1.5" />
+								<text x="600" y="403" font-size="12.5" font-weight="600" fill="#111827" text-anchor="middle">saldo de backlog</text>
+								<text x="600" y="420" font-size="12.5" font-weight="600" fill="#111827" text-anchor="middle">com valor?</text>
+								<rect x="180" y="380" width="160" height="60" rx="8" fill="#e2ecd9" stroke="#5b9a58" stroke-width="1.5" />
+								<text x="260" y="403" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">L8 · Encerramento</text>
+								<text x="260" y="421" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">do livro</text>
+								<rect x="240" y="480" width="730" height="50" rx="8" fill="#3d7a3b" stroke="#335835" stroke-width="2" />
+								<text x="605" y="510" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">L7 · Auditoria contínua — gerência, riscos, impedimentos e fluxo</text>
+								<g font-size="12.5" font-weight="600" fill="#4b5563">
+									<text x="600" y="278" text-anchor="middle">divergência · corrigir</text>
+									<text x="450" y="292" text-anchor="middle">sim · nova semana</text>
+									<text x="430" y="398" text-anchor="middle">não · meta atingida</text>
+									<text x="740" y="468">acompanha o fluxo</text>
+								</g>
+							</g>
+						</svg>
+					</div>
+					<p class="legenda">
+						Estações em verde claro são as atividades da semana contábil; o losango decide a continuidade
+						do livro; a faixa verde escura (L7) é contínua e acompanha todas as estações. A seta de
+						divergência devolve a partida à movimentação enquanto a conciliação não aprovar.
+					</p>
+				</div>
+			</section>
+
+			<section id="atividades">
+				<div class="container">
+					<h2>Atividades do processo</h2>
+					<p class="texto-apoio">
+						Oito lançamentos (L1–L8), cada um com descrição, papéis, produtos de trabalho e práticas
+						ágeis. Os nomes vêm da operação que o SAFO controla; entre parênteses, o termo clássico
+						correspondente.
+					</p>
+					<div class="atividades">
+						<article class="atividade">
+							<header>
+								<span class="codigo">L1</span>
+								<div>
+									<h3>Abertura do livro <small>(concepção e visão)</small></h3>
+									<span class="quando">Uma vez · Sprint 0</span>
+								</div>
+							</header>
+							<p>
+								Abrir o livro do projeto: compreender o problema de negócio da Freedom Arts, mapear
+								stakeholders e objetivos e consolidar a visão com um backlog inicial de partidas
+								priorizado. No SAFO, a abertura revisa e atualiza a documentação do PDS anterior
+								(visão, casos de uso, domínio, protótipos e riscos) para o escopo do redesign com
+								frontend desacoplado, registrando as histórias de usuário com seus critérios de
+								aceitação — o contrato de cada partida que entrará no fluxo.
+							</p>
+							<div class="meta">
+								<div>
+									<span class="chave">Papéis</span>
+									<div class="selos">
+										<span class="selo">Contador responsável (conduz)</span>
+										<span class="selo">Empresário cliente</span>
+										<span class="selo">Analistas contábeis</span>
+										<span class="selo">Gerente contábil</span>
+									</div>
+								</div>
+								<div>
+									<span class="chave">Artefatos</span>
+									<ul>
+										<li>Livro do projeto: documento de visão atualizado</li>
+										<li>Backlog inicial de partidas (Linear + issues)</li>
+										<li>Histórias com critérios de aceitação</li>
+										<li>Registro de riscos inicial</li>
+									</ul>
+								</div>
+								<div>
+									<span class="chave">Práticas ágeis</span>
+									<div class="selos">
+										<span class="selo contorno">User stories</span>
+										<span class="selo contorno">Story mapping</span>
+										<span class="selo contorno">Backlog priorizado por valor</span>
+										<span class="selo contorno">Kickoff</span>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<article class="atividade">
+							<header>
+								<span class="codigo">L2</span>
+								<div>
+									<h3>Entrada de partidas <small>(refinamento e planejamento da iteração)</small></h3>
+									<span class="quando">Abertura da semana contábil · qua 20:00 · Discord</span>
+								</div>
+							</header>
+							<p>
+								No encontro remoto de quarta-feira às 20:00, logo após o balanço da semana que fecha,
+								a equipe abre a próxima semana contábil: seleciona partidas do topo do backlog, refina
+								e detalha as histórias, estima o esforço e define a meta da semana — o saldo previsto
+								de entregas. As partidas são quebradas em tarefas (issues) atribuídas aos membros,
+								respeitando a capacidade real da equipe acadêmica e o limite de trabalho em progresso
+								do quadro. O refinamento contínuo alimenta esta estação ao longo da semana.
+							</p>
+							<div class="meta">
+								<div>
+									<span class="chave">Papéis</span>
+									<div class="selos">
+										<span class="selo">Contador responsável</span>
+										<span class="selo">Gerente contábil (facilita)</span>
+										<span class="selo">Analistas contábeis</span>
+									</div>
+								</div>
+								<div>
+									<span class="chave">Artefatos</span>
+									<ul>
+										<li>Partidas da semana (backlog da iteração no Linear)</li>
+										<li>Meta da semana (saldo previsto)</li>
+										<li>Estimativas e issues atribuídas</li>
+									</ul>
+								</div>
+								<div>
+									<span class="chave">Práticas ágeis</span>
+									<div class="selos">
+										<span class="selo contorno">Sprint planning</span>
+										<span class="selo contorno">Planning poker</span>
+										<span class="selo contorno">Backlog refinement</span>
+										<span class="selo contorno">Critérios de aceitação</span>
+										<span class="selo contorno">Definição de pronto</span>
+										<span class="selo contorno">Timeboxing e limite de WIP</span>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<article class="atividade">
+							<header>
+								<span class="codigo">L3</span>
+								<div>
+									<h3>Movimentação <small>(design e desenvolvimento)</small></h3>
+									<span class="quando">Durante a semana contábil · quinta a terça</span>
+								</div>
+							</header>
+							<p>
+								A partida em andamento movimenta o fluxo: modelagem leve e apenas o suficiente
+								(domínio, componentes e contrato da API), seguida da codificação — backend em
+								Django/DRF com regras de negócio na camada de services e frontend em React consumindo
+								a API. Cada tarefa nasce em branch própria a partir da issue, com commits frequentes
+								e pull request para revisão. O código é integrado com frequência e mantido limpo por
+								refatoração constante, seguindo o guia do desenvolvedor e os padrões do projeto.
+							</p>
+							<div class="meta">
+								<div>
+									<span class="chave">Papéis</span>
+									<div class="selos">
+										<span class="selo">Analistas contábeis</span>
+										<span class="selo">Contador sênior</span>
+									</div>
+								</div>
+								<div>
+									<span class="chave">Artefatos</span>
+									<ul>
+										<li>Incremento de software (código versionado)</li>
+										<li>Branches e pull requests por issue</li>
+										<li>Schema OpenAPI e diagramas atualizados</li>
+										<li>Documentação técnica leve</li>
+									</ul>
+								</div>
+								<div>
+									<span class="chave">Práticas ágeis</span>
+									<div class="selos">
+										<span class="selo contorno">Programação em par</span>
+										<span class="selo contorno">TDD / testes desde o início</span>
+										<span class="selo contorno">Integração contínua</span>
+										<span class="selo contorno">Refatoração</span>
+										<span class="selo contorno">Propriedade coletiva do código</span>
+										<span class="selo contorno">Padrões de código</span>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<article class="atividade">
+							<header>
+								<span class="codigo">L4</span>
+								<div>
+									<h3>Conciliação <small>(testes, revisão e aceitação)</small></h3>
+									<span class="quando">Contínua na semana · parecer congelado na terça</span>
+								</div>
+							</header>
+							<p>
+								Conciliar é conferir o pedido com o entregue, como o financeiro confere o caixa:
+								testes automatizados de services e da API no backend, verificações de formato, lint e
+								tipos no frontend, code review no pull request e testes de aceitação dos critérios de
+								cada história com o Contador responsável. O parecer de conciliação exige pipeline verde.
+								Havendo divergência, a partida volta à movimentação para correção — nenhuma partida
+								divergente segue para a baixa.
+							</p>
+							<div class="meta">
+								<div>
+									<span class="chave">Papéis</span>
+									<div class="selos">
+										<span class="selo">Auditor interno</span>
+										<span class="selo">Analistas contábeis</span>
+										<span class="selo">Contador sênior (revisão)</span>
+										<span class="selo">Contador responsável (aceitação)</span>
+									</div>
+								</div>
+								<div>
+									<span class="chave">Artefatos</span>
+									<ul>
+										<li>Parecer de conciliação: casos e relatórios de teste</li>
+										<li>Evidências de pipeline verde</li>
+										<li>Pull request revisado e aprovado</li>
+										<li>Divergências registradas como issues (bugs)</li>
+									</ul>
+								</div>
+								<div>
+									<span class="chave">Práticas ágeis</span>
+									<div class="selos">
+										<span class="selo contorno">Testes automatizados</span>
+										<span class="selo contorno">Testes de aceitação (ATDD)</span>
+										<span class="selo contorno">Code review</span>
+										<span class="selo contorno">Pipeline de CI verde</span>
+										<span class="selo contorno">Definição de pronto</span>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<article class="atividade">
+							<header>
+								<span class="codigo">L5</span>
+								<div>
+									<h3>Baixa <small>(implantação e release)</small></h3>
+									<span class="quando">Após parecer aprovado · janela de deploy na quarta</span>
+								</div>
+							</header>
+							<p>
+								Dar baixa é retirar a partida do backlog e entregá-la em produção: o incremento
+								aprovado na conferência passa por homologação e, validado, vai ao ambiente do cliente
+								pelo pipeline de CI/CD no GitHub Actions — build do frontend, verificações do backend
+								e publicação versionada. Cada baixa gera comprovante (notas de versão) e mantém
+								caminho de rollback definido; o comportamento do sistema é observado após o deploy
+								para detectar regressões cedo.
+							</p>
+							<div class="meta">
+								<div>
+									<span class="chave">Papéis</span>
+									<div class="selos">
+										<span class="selo">Técnico de sistemas</span>
+										<span class="selo">Analistas contábeis</span>
+										<span class="selo">Contador responsável (autoriza a baixa)</span>
+									</div>
+								</div>
+								<div>
+									<span class="chave">Artefatos</span>
+									<ul>
+										<li>Comprovante de baixa: build versionado e notas de versão</li>
+										<li>Ambientes de homologação e produção atualizados</li>
+										<li>Registro de deploy e rollback</li>
+									</ul>
+								</div>
+								<div>
+									<span class="chave">Práticas ágeis</span>
+									<div class="selos">
+										<span class="selo contorno">Entrega contínua (CD)</span>
+										<span class="selo contorno">Deploy automatizado</span>
+										<span class="selo contorno">Versionamento semântico</span>
+										<span class="selo contorno">Rollback planejado</span>
+										<span class="selo contorno">Monitoramento pós-deploy</span>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<article class="atividade">
+							<header>
+								<span class="codigo">L6</span>
+								<div>
+									<h3>Fechamento da semana <small>(revisão, demonstração, balanço e retrospectiva)</small></h3>
+									<span class="quando">Qua 10:30 conferência · qua 20:00 balanço</span>
+								</div>
+							</header>
+							<p>
+								O fechamento tem dois momentos nos encontros que a equipe já tem. Na conferência
+								(presencial, 10:30–12:00, cliente e orientador convidados), demonstra-se o incremento
+								e valida-se o valor entregue contra as histórias; o feedback reprioriza o backlog. No
+								balanço (Discord, 20:00), a equipe apura o balancete da semana — burndown, partidas
+								baixadas, pendências e lead time — e faz a retrospectiva: o que funcionou, o que
+								travou o fluxo e quais ações de melhoria viram tarefas com responsável e prazo. O que
+								não foi concluído permanece como pendência reavaliada na próxima entrada.
+							</p>
+							<div class="meta">
+								<div>
+									<span class="chave">Papéis</span>
+									<div class="selos">
+										<span class="selo">Contador responsável</span>
+										<span class="selo">Empresário cliente</span>
+										<span class="selo">Analistas contábeis</span>
+										<span class="selo">Gerente contábil (conduz o balanço)</span>
+									</div>
+								</div>
+								<div>
+									<span class="chave">Artefatos</span>
+									<ul>
+										<li>Incremento demonstrado e feedback registrado</li>
+										<li>Balancete da semana: métricas e ata de retrospectiva</li>
+										<li>Ações de melhoria como tarefas atribuídas</li>
+										<li>Backlog repriorizado</li>
+									</ul>
+								</div>
+								<div>
+									<span class="chave">Práticas ágeis</span>
+									<div class="selos">
+										<span class="selo contorno">Sprint review e demo</span>
+										<span class="selo contorno">Feedback do cliente</span>
+										<span class="selo contorno">Retrospectiva Start/Stop/Continue</span>
+										<span class="selo contorno">Métricas de fluxo (burndown, lead time)</span>
+										<span class="selo contorno">Melhoria contínua (Kaizen)</span>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<article class="atividade continua">
+							<header>
+								<span class="codigo">L7</span>
+								<div>
+									<h3>Auditoria contínua <small>(gerência do projeto)</small></h3>
+									<span class="quando">Contínua · transversal a todo o ciclo</span>
+								</div>
+							</header>
+							<p>
+								A auditoria acompanha todas as estações sem esperar o fechamento: acompanhamento
+								diário do progresso pelo quadro Kanban no Linear, daily assíncrona no Discord, remoção
+								de impedimentos, monitoramento dos riscos do documento de riscos (R01–R07),
+								comunicação com cliente e orientador e visibilidade do saldo de trabalho para toda a
+								equipe. Desvio de prazo, escopo ou qualidade aparece no dia em que nasce — e é
+								corrigido no dia em que aparece.
+							</p>
+							<div class="meta">
+								<div>
+									<span class="chave">Papéis</span>
+									<div class="selos">
+										<span class="selo gerente">Gerente contábil</span>
+										<span class="selo">Contador responsável</span>
+										<span class="selo">Contador sênior</span>
+									</div>
+								</div>
+								<div>
+									<span class="chave">Artefatos</span>
+									<ul>
+										<li>Quadro Kanban (Linear) e balancete de progresso</li>
+										<li>Registro de riscos atualizado</li>
+										<li>Registro de impedimentos</li>
+										<li>Atas dos encontros de quarta-feira</li>
+									</ul>
+								</div>
+								<div>
+									<span class="chave">Práticas ágeis</span>
+									<div class="selos">
+										<span class="selo contorno">Daily standup assíncrona</span>
+										<span class="selo contorno">Kanban com limite de WIP</span>
+										<span class="selo contorno">Burndown e métricas de fluxo</span>
+										<span class="selo contorno">Gestão de riscos e impedimentos</span>
+										<span class="selo contorno">Transparência radical</span>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<article class="atividade">
+							<header>
+								<span class="codigo">L8</span>
+								<div>
+									<h3>Encerramento do livro <small>(release final e encerramento do PDS)</small></h3>
+									<span class="quando">Quando a meta da release é atingida</span>
+								</div>
+							</header>
+							<p>
+								Quando o saldo de backlog deixa de justificar novas semanas e a meta da release foi
+								atingida, o livro encerra: consolidam-se as entregas e as notas de versão, atualiza-se
+								a documentação final (visão, domínio, schema e glossário), registra-se o balancete
+								geral do projeto e entrega-se o produto em produção ao cliente, com o registro de
+								lições aprendidas para o próximo livro.
+							</p>
+							<div class="meta">
+								<div>
+									<span class="chave">Papéis</span>
+									<div class="selos">
+										<span class="selo">Contador responsável</span>
+										<span class="selo">Gerente contábil</span>
+										<span class="selo">Analistas contábeis</span>
+										<span class="selo">Empresário cliente e orientador (validam)</span>
+									</div>
+								</div>
+								<div>
+									<span class="chave">Artefatos</span>
+									<ul>
+										<li>Release consolidada e notas de versão finais</li>
+										<li>Documentação final atualizada</li>
+										<li>Balancete geral e lições aprendidas</li>
+									</ul>
+								</div>
+								<div>
+									<span class="chave">Práticas ágeis</span>
+									<div class="selos">
+										<span class="selo contorno">Pequenas releases acumuladas</span>
+										<span class="selo contorno">Documentação viva</span>
+										<span class="selo contorno">Lições aprendidas</span>
+									</div>
+								</div>
+							</div>
+						</article>
+					</div>
+					<p class="nota">
+						<strong>Definição de pronto do Fluxo (parecer de conciliação):</strong> código revisado e
+						integrado via pull request; verificações do backend (<code>check</code>,
+						<code>makemigrations --check</code>, schema OpenAPI válido) e do frontend (formato, lint e
+						tipos) verdes no pipeline; critérios de aceitação da história atendidos; documentação afetada
+						atualizada. Só com parecer favorável a partida segue para a baixa.
+					</p>
+				</div>
+			</section>
+
+			<section id="papeis">
+				<div class="container">
+					<h2>Papéis e associação às atividades</h2>
+					<p class="texto-apoio">
+						No contexto acadêmico do PDS, os sete membros da equipe SAFO acumulam e rotacionam os papéis
+						a cada semana contábil; o empresário cliente e o orientador participam como stakeholders. Na metáfora do Fluxo, os papéis do time têm nome de cargo contábil, com o termo clássico entre parênteses; o contador, aqui, é papel do time, não o contador do cliente do SAFO. A tabela
+						associa cada papel aos lançamentos em que ele atua.
+					</p>
+					<div class="tabela-envolucro">
+						<table>
+							<thead>
+								<tr>
+									<th>Papel</th>
+									<th>Responsabilidade no Fluxo</th>
+									<th>Lançamentos</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td><strong>Contador responsável (Product Owner)</strong></td>
+									<td>Representa o empresário cliente, prioriza o backlog de partidas, assina o parecer de conciliação e autoriza a baixa.</td>
+									<td>L1, L2, L4, L5, L6, L7, L8</td>
+								</tr>
+								<tr>
+									<td><strong>Gerente contábil (Gerente de Projeto / Scrum Master)</strong></td>
+									<td>Conduz a auditoria contínua e o balanço da semana, mantém quadro e balancete, remove impedimentos e monitora riscos.</td>
+									<td>L1, L2, L6, L7, L8</td>
+								</tr>
+								<tr>
+									<td><strong>Analistas contábeis (Equipe de Desenvolvimento)</strong></td>
+									<td>Movimenta as partidas: projeta, codifica, testa e integra o incremento no backend e no frontend; propriedade coletiva do código.</td>
+									<td>L1–L6, L8</td>
+								</tr>
+								<tr>
+									<td><strong>Contador sênior (Tech Lead / Arquiteto)</strong></td>
+									<td>Orienta decisões técnicas, guarda a arquitetura em services e o contrato da API, e conduz o code review da conciliação.</td>
+									<td>L3, L4, L7</td>
+								</tr>
+								<tr>
+									<td><strong>Auditor interno (QA / Analista de Testes)</strong></td>
+									<td>Emite o parecer de conciliação: planeja e executa testes automatizados e de aceitação, registra divergências.</td>
+									<td>L4</td>
+								</tr>
+								<tr>
+									<td><strong>Técnico de sistemas (Engenheiro DevOps)</strong></td>
+									<td>Automatiza build, verificações e baixa (CI/CD), mantém ambientes e monitora produção após o deploy.</td>
+									<td>L4, L5</td>
+								</tr>
+								<tr>
+									<td><strong>Empresário cliente (Cliente / Stakeholders)</strong></td>
+									<td>Freedom Arts (Thiago Wanderley) e orientador do PDS: fornecem necessidades, participam da conferência e validam o valor entregue.</td>
+									<td>L1, L6, L8</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</section>
+
+			<section id="artefatos">
+				<div class="container">
+					<h2>Produtos de trabalho</h2>
+					<p class="texto-apoio">
+						Artefatos gerados ao longo do processo, nomeados como os documentos da operação que o SAFO
+						controla. Todos ficam versionados no repositório ou registrados nas ferramentas do time
+						(Linear e issues).
+					</p>
+					<div class="tabela-envolucro">
+						<table>
+							<thead>
+								<tr>
+									<th>Artefato</th>
+									<th>Descrição</th>
+									<th>Produzido em</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td><strong>Livro do projeto</strong></td>
+									<td>Documento de visão: problema, objetivos, escopo e requisitos do produto.</td>
+									<td>L1</td>
+								</tr>
+								<tr>
+									<td><strong>Backlog de partidas</strong></td>
+									<td>Lista priorizada de histórias e requisitos no Linear e em issues.</td>
+									<td>L1 · evolui em L2, L6 e L7</td>
+								</tr>
+								<tr>
+									<td><strong>Contratos das partidas</strong></td>
+									<td>Histórias de usuário com critérios de aceitação em <code>docs/</code>, no formato dado/quando/então.</td>
+									<td>L1 · refinados em L2</td>
+								</tr>
+								<tr>
+									<td><strong>Partidas e meta da semana</strong></td>
+									<td>Itens, tarefas e estimativas comprometidos para a semana contábil (saldo previsto).</td>
+									<td>L2</td>
+								</tr>
+								<tr>
+									<td><strong>Incremento de software</strong></td>
+									<td>Código versionado em branches e pull requests, parte do produto funcionando.</td>
+									<td>L3</td>
+								</tr>
+								<tr>
+									<td><strong>Schema OpenAPI e diagramas</strong></td>
+									<td>Contrato da API e documentação técnica leve de domínio e componentes.</td>
+									<td>L3</td>
+								</tr>
+								<tr>
+									<td><strong>Parecer de conciliação</strong></td>
+									<td>Casos e relatórios de teste, evidências de pipeline verde e pull request aprovado.</td>
+									<td>L4</td>
+								</tr>
+								<tr>
+									<td><strong>Registro de divergências</strong></td>
+									<td>Bugs e falhas de aceitação, registrados como issues com prioridade.</td>
+									<td>L4</td>
+								</tr>
+								<tr>
+									<td><strong>Comprovante de baixa</strong></td>
+									<td>Build de release versionado, notas de versão e registro de deploy/rollback.</td>
+									<td>L5</td>
+								</tr>
+								<tr>
+									<td><strong>Feedback da conferência</strong></td>
+									<td>Observações do cliente e stakeholders, convertidas em itens de backlog.</td>
+									<td>L6</td>
+								</tr>
+								<tr>
+									<td><strong>Balancete da semana</strong></td>
+									<td>Métricas (burndown, lead time), ata de retrospectiva e ações de melhoria atribuídas.</td>
+									<td>L6</td>
+								</tr>
+								<tr>
+									<td><strong>Quadro Kanban e registro de auditoria</strong></td>
+									<td>Fluxo visível no Linear, riscos monitorados e impedimentos a resolver.</td>
+									<td>L7</td>
+								</tr>
+								<tr>
+									<td><strong>Balancete geral do livro</strong></td>
+									<td>Release consolidada, documentação final e lições aprendidas do projeto.</td>
+									<td>L8</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</section>
+
+			<section id="praticas">
+				<div class="container">
+					<h2>Práticas ágeis aplicadas</h2>
+					<p class="texto-apoio">
+						Práticas adotadas pelo Fluxo, organizadas por origem e associadas aos lançamentos em que se
+						aplicam.
+					</p>
+					<div class="praticas">
+						<div class="pratica">
+							<h3><span class="origem">Scrum</span> Cadência e cerimônias</h3>
+							<ul>
+								<li>Semana contábil com timebox (L2–L6)</li>
+								<li>Abertura da semana / sprint planning (L2)</li>
+								<li>Daily standup assíncrona (L7)</li>
+								<li>Conferência / sprint review (L6)</li>
+								<li>Balanço e retrospectiva (L6)</li>
+								<li>Definição de pronto (L2, L4)</li>
+							</ul>
+						</div>
+						<div class="pratica">
+							<h3><span class="origem">XP</span> Excelência técnica</h3>
+							<ul>
+								<li>TDD e testes desde o início (L3, L4)</li>
+								<li>Programação em par (L3)</li>
+								<li>Integração contínua (L3, L4)</li>
+								<li>Refatoração constante (L3)</li>
+								<li>Propriedade coletiva do código (L3)</li>
+								<li>Pequenas releases (L5, L8)</li>
+							</ul>
+						</div>
+						<div class="pratica">
+							<h3><span class="origem">Kanban</span> Fluxo visível</h3>
+							<ul>
+								<li>Quadro visual no Linear (L7)</li>
+								<li>Limite de trabalho em progresso (L2, L7)</li>
+								<li>Gestão contínua de fluxo e impedimentos (L7)</li>
+								<li>Refinamento contínuo do backlog (L2, L7)</li>
+							</ul>
+						</div>
+						<div class="pratica">
+							<h3><span class="origem">DevOps</span> Entrega confiável</h3>
+							<ul>
+								<li>Entrega contínua (L5)</li>
+								<li>Deploy automatizado (L5)</li>
+								<li>Versionamento semântico (L5)</li>
+								<li>Rollback planejado (L5)</li>
+								<li>Monitoramento pós-deploy (L5, L7)</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="equipe">
+				<div class="container">
+					<h2>Equipe</h2>
+					<p class="texto-apoio">
+						Processo definido para a disciplina de Especificação de Processo de Software (PDS
+						Corporativo) do curso de TADS/IFRN, aplicado ao projeto SAFO.
+					</p>
+					<div class="equipe">
+						<div class="autor">
+							<span class="iniciais">JH</span>
+							<div>
+								<div class="nome">João Heli de Oliveira Almeida</div>
+								<div class="papel">Autor do processo</div>
+							</div>
+						</div>
+						<div class="autor">
+							<span class="iniciais">MR</span>
+							<div>
+								<div class="nome">Mateus Rocha Lucas da Silva</div>
+								<div class="papel">Autor do processo</div>
+							</div>
+						</div>
+						<div class="autor">
+							<span class="iniciais">RA</span>
+							<div>
+								<div class="nome">Ryan Almeida Pereira da Silva</div>
+								<div class="papel">Autor do processo</div>
+							</div>
+						</div>
+					</div>
+					<p class="nota">
+						<strong>Equipe SAFO:</strong> Elton Bruno de Santos Lima, Henze Fernandes Pinto, João Heli de
+						Oliveira Almeida, Mateus Felipe de Souza Damasceno, Mateus Rocha Lucas da Silva, Rubens
+						Ferreira Campos Neto e Ryan Almeida Pereira da Silva.
+					</p>
+				</div>
+			</section>
+		</main>
+
+		<footer class="rodape">
+			<div class="container">
+				<span><span class="titulo-rodape">Fluxo</span> · processo ágil do PDS SAFO · 2026</span>
+				<span>João Heli · Mateus Rocha · Ryan Almeida</span>
+				<a href="https://github.com/tads-cnat/safo">github.com/tads-cnat/safo</a>
+			</div>
+		</footer>
+	</body>
+</html>
